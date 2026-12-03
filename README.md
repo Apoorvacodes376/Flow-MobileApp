@@ -52,17 +52,17 @@ Add your screenshots to the `screenshots/` directory using these filenames, or u
 
 | Screen | Placeholder |
 | --- | --- |
-| Home dashboard | `screenshots/home-dashboard.png` |
-| Study workspace | `screenshots/study-management.png` |
-| Focus timer | `screenshots/focus-timer.png` |
-| Calendar | `screenshots/calendar.png` |
+| Home dashboard | `screenshots/home-dashboard.jpeg` |
+| Study workspace | `screenshots/study-management.jpeg` |
+| Focus timer | `screenshots/focus-timer.jpeg` |
+| Calendar | `screenshots/calendar.jpeg` |
 
-<!-- Replace these placeholders with captured app screenshots when available. -->
-
-![Home dashboard](screenshots/home-dashboard.jpeg)
-![Study workspace](screenshots/study-management.jpeg)
-![Focus timer](screenshots/focus-timer.jpeg)
-![Calendar](screenshots/calendar.jpeg)
+<p align="center">
+  <img src="screenshots/home-dashboard.jpeg" width="23%" alt="Home dashboard" />
+  <img src="screenshots/study-management.jpeg" width="23%" alt="Study workspace" />
+  <img src="screenshots/focus-timer.jpeg" width="23%" alt="Focus timer" />
+  <img src="screenshots/calendar.jpeg" width="23%" alt="Calendar" />
+</p>
 
 ## Technology stack
 
