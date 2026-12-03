@@ -1,15 +1,19 @@
 {
   "expo": {
-    "name": "MobileApp",
-    "slug": "MobileApp",
+    "name": "Flōw",
+    "slug": "flow",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "scheme": "flow-productivity",
+    "userInterfaceStyle": "dark",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.apoorva.flow"
     },
     "android": {
+      "package": "com.apoorva.flow",
+      "googleServicesFile": "./google-services.json",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/android-icon-foreground.png",
@@ -20,6 +24,36 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      "expo-router",
+      "expo-web-browser",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": false,
+          "recordAudioAndroid": false
+        }
+      ],
+      "expo-asset",
+      [
+        "expo-widgets",
+        {
+          "widgets": [
+            {
+              "name": "StreakWidget",
+              "displayName": "Flōw streak",
+              "description": "Your current streak and this week",
+              "ios": {
+                "supportedFamilies": ["systemSmall"],
+                "initialLayout": "./src/widgets/streakWidget.ios.tsx"
+              },
+              "android": null
+            }
+          ]
+        }
+      ],
+      "expo-background-task"
+    ]
   }
 }

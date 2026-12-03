@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "903498445085",
+    "project_id": "flow-e7b6e",
+    "storage_bucket": "flow-e7b6e.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:903498445085:android:12bf2ac8a73dd5389a71f4",
+        "android_client_info": {
+          "package_name": "com.apoorva.flow"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "903498445085-k53429l59so3tpbbsmojst24furmnk1q.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.apoorva.flow",
+            "certificate_hash": "59fe840f423133fb2f171a1f7a2f9b5f0e8bcb78"
+          }
+        },
+        {
+          "client_id": "903498445085-g21g5p93u3q3c0406ri1bfjcn2ulpug6.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB_CmfsJGZXMeKC_m5UbHXesNBHnuP5ucg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "903498445085-g21g5p93u3q3c0406ri1bfjcn2ulpug6.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

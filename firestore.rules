@@ -1,0 +1,171 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owns(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    function exactKeys(data, fields) {
+      return data.keys().hasAll(fields) && data.keys().hasOnly(fields);
+    }
+
+    function changedOnly(oldData, newData, fields) {
+      return newData.diff(oldData).affectedKeys().hasOnly(fields);
+    }
+
+    function validNote(data) {
+      return data.workspace is string
+        && data.workspace in ['Study', 'Personal']
+        && data.title is string
+        && data.body is string
+        && data.color in ['#2C0A0A', '#1A2C0A', '#0A1A2C', '#2C1A0A', '#2C0A1A']
+        && data.pinned is bool
+        && data.updatedAt is string;
+    }
+
+    function validHabit(data) {
+      return data.name is string
+        && data.streak is number
+        && data.kind in [
+          'movement', 'gym', 'water', 'reading', 'sleep',
+          'meditation', 'running', 'journaling', 'study'
+        ]
+        && (data.lastCompletedDate == null || data.lastCompletedDate is string)
+        && data.updatedAt is string;
+    }
+
+    function validTask(data) {
+      return data.title is string
+        && (data.dueDate == null || data.dueDate is timestamp)
+        && data.completed is bool
+        && data.updatedAt is string;
+    }
+
+    function validSubject(data) {
+      return data.name is string
+        && data.attendance is number
+        && data.updatedAt is string;
+    }
+
+    function validAssignment(data) {
+      return data.title is string
+        && data.subject is string
+        && data.dueDate is timestamp
+        && data.completed is bool
+        && data.updatedAt is string;
+    }
+
+    function validEvent(data) {
+      return data.title is string
+        && data.category in ['Study', 'Personal']
+        && data.date is string
+        && data.updatedAt is string;
+    }
+
+    function validStreak(data) {
+      return data.dateKey is string
+        && data.activityId is string
+        && data.activityType in ['habit', 'task', 'assignment']
+        && data.completed == true;
+    }
+
+    function validReminders(data) {
+      return exactKeys(data, ['habitsEnabled', 'tasksEnabled'])
+        && data.habitsEnabled is bool
+        && data.tasksEnabled is bool;
+    }
+
+    match /users/{uid}/notes/{id} {
+      allow get, list: if owns(uid);
+      allow create: if owns(uid)
+        && exactKeys(request.resource.data,
+          ['workspace', 'title', 'body', 'color', 'pinned', 'updatedAt'])
+        && validNote(request.resource.data);
+      allow update: if owns(uid)
+        && changedOnly(resource.data, request.resource.data,
+          ['workspace', 'title', 'body', 'color', 'pinned', 'updatedAt'])
+        && validNote(request.resource.data);
+      allow delete: if owns(uid);
+    }
+
+    match /users/{uid}/habits/{id} {
+      allow get, list: if owns(uid);
+      allow create: if owns(uid)
+        && exactKeys(request.resource.data,
+          ['name', 'streak', 'kind', 'lastCompletedDate', 'updatedAt'])
+        && validHabit(request.resource.data);
+      allow update: if owns(uid)
+        && changedOnly(resource.data, request.resource.data,
+          ['name', 'streak', 'kind', 'lastCompletedDate', 'updatedAt'])
+        && validHabit(request.resource.data);
+      allow delete: if owns(uid);
+    }
+
+    match /users/{uid}/tasks/{id} {
+      allow get, list: if owns(uid);
+      allow create: if owns(uid)
+        && exactKeys(request.resource.data,
+          ['title', 'dueDate', 'completed', 'updatedAt'])
+        && validTask(request.resource.data);
+      allow update: if owns(uid)
+        && changedOnly(resource.data, request.resource.data,
+          ['title', 'category', 'dueDate', 'completed', 'updatedAt'])
+        && validTask(request.resource.data);
+      allow delete: if owns(uid);
+    }
+
+    match /users/{uid}/subjects/{id} {
+      allow get, list: if owns(uid);
+      allow create: if owns(uid)
+        && exactKeys(request.resource.data, ['name', 'attendance', 'updatedAt'])
+        && validSubject(request.resource.data);
+      allow update: if owns(uid)
+        && changedOnly(resource.data, request.resource.data, ['name', 'attendance', 'updatedAt'])
+        && validSubject(request.resource.data);
+      allow delete: if owns(uid);
+    }
+
+    match /users/{uid}/assignments/{id} {
+      allow get, list: if owns(uid);
+      allow create: if owns(uid)
+        && exactKeys(request.resource.data,
+          ['title', 'subject', 'dueDate', 'completed', 'updatedAt'])
+        && validAssignment(request.resource.data);
+      allow update: if owns(uid)
+        && changedOnly(resource.data, request.resource.data,
+          ['title', 'subject', 'dueDate', 'completed', 'updatedAt'])
+        && validAssignment(request.resource.data);
+      allow delete: if owns(uid);
+    }
+
+    match /users/{uid}/events/{id} {
+      allow get, list: if owns(uid);
+      allow create: if owns(uid)
+        && exactKeys(request.resource.data, ['title', 'category', 'date', 'updatedAt'])
+        && validEvent(request.resource.data);
+    }
+
+    match /users/{uid}/streak/{id} {
+      allow get, list: if owns(uid);
+      allow create: if owns(uid)
+        && exactKeys(request.resource.data,
+          ['dateKey', 'activityId', 'activityType', 'completed'])
+        && validStreak(request.resource.data);
+      allow delete: if owns(uid);
+    }
+
+    match /users/{uid}/dailyCompletions/{id} {
+      allow get, list: if owns(uid);
+    }
+
+    match /users/{uid}/settings/reminders {
+      allow get: if owns(uid);
+      allow create, update: if owns(uid) && validReminders(request.resource.data);
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
