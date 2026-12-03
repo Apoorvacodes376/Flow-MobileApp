@@ -54,19 +54,15 @@ Add your screenshots to the `screenshots/` directory using these filenames, or u
 | --- | --- |
 | Home dashboard | `screenshots/home-dashboard.png` |
 | Study workspace | `screenshots/study-management.png` |
-| Personal workspace | `screenshots/personal-productivity.png` |
 | Focus timer | `screenshots/focus-timer.png` |
 | Calendar | `screenshots/calendar.png` |
-| Streak tracking | `screenshots/streaks.png` |
 
 <!-- Replace these placeholders with captured app screenshots when available. -->
 
 ![Home dashboard](screenshots/home-dashboard.png)
 ![Study workspace](screenshots/study-management.png)
-![Personal workspace](screenshots/personal-productivity.png)
 ![Focus timer](screenshots/focus-timer.png)
 ![Calendar](screenshots/calendar.png)
-![Streak tracking](screenshots/streaks.png)
 
 ## Technology stack
 
